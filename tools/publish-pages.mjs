@@ -12,7 +12,9 @@ function run(command, args, cwd = root, capture = false) {
   return capture ? result.stdout.trim() : '';
 }
 function git(args, cwd = root, capture = false) {
-  return run('git', ['-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', ...args], cwd, capture);
+  const connection = ['-c', 'http.version=HTTP/1.1', '-c', 'http.postBuffer=524288000'];
+  if (process.platform === 'win32') connection.push('-c', 'http.sslBackend=openssl');
+  return run('git', [...connection, '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', ...args], cwd, capture);
 }
 const remote = git(['remote', 'get-url', 'origin'], root, true);
 if (remote !== expectedRemote) throw new Error('Unexpected origin; check the publishing repository before continuing.');
@@ -22,6 +24,8 @@ await mkdir(path.join(root, 'work'), { recursive: true });
 const stage = await mkdtemp(path.join(root, 'work', 'pages-'));
 git(['init', '-b', 'gh-pages'], stage);
 git(['remote', 'add', 'origin', remote], stage);
+// Reuse the source objects locally so the first Pages push need not upload the same assets again.
+git(['fetch', '--depth=1', root, 'main'], stage);
 git(['config', 'user.name', git(['config', 'user.name'], root, true)], stage);
 git(['config', 'user.email', git(['config', 'user.email'], root, true)], stage);
 if (git(['ls-remote', '--heads', 'origin', 'gh-pages'], stage, true)) {
