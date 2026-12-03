@@ -1,0 +1,122 @@
+{
+  "actor.xiaohe.stir": [
+    799,
+    339,
+    212,
+    100
+  ],
+  "actor.xiaohe.teach": [
+    795,
+    317,
+    204,
+    111
+  ],
+  "actor.xiaohe.explain": [
+    762,
+    315,
+    249,
+    119
+  ],
+  "actor.xiaohe.return": [
+    787,
+    313,
+    231,
+    119
+  ],
+  "actor.xiaohe.invitation": [
+    784,
+    316,
+    232,
+    120
+  ],
+  "actor.xiaohe.greet": [
+    733,
+    311,
+    249,
+    123
+  ],
+  "actor.grandma.greet": [
+    875,
+    351,
+    298,
+    172
+  ],
+  "actor.grandma.point": [
+    885,
+    309,
+    306,
+    188
+  ],
+  "actor.grandma.welcome": [
+    873,
+    351,
+    314,
+    172
+  ],
+  "actor.lin.inspect": [
+    868,
+    252,
+    212,
+    116
+  ],
+  "actor.lin.stem": [
+    880,
+    248,
+    208,
+    124
+  ],
+  "actor.chen.hold": [
+    816,
+    228,
+    266,
+    151
+  ],
+  "actor.chen.neutral": [
+    829,
+    219,
+    254,
+    164
+  ],
+  "actor.lan.explain": [
+    835,
+    322,
+    248,
+    138
+  ],
+  "actor.zhou.neutral": [
+    835,
+    208,
+    265,
+    155
+  ],
+  "actor.zhou.order": [
+    846,
+    216,
+    261,
+    155
+  ],
+  "actor.grandma.market": [
+    882,
+    362,
+    310,
+    172
+  ],
+  "actor.lan.drink": [
+    857,
+    311,
+    241,
+    122
+  ],
+  "actor.chen.approve": [
+    836,
+    210,
+    242,
+    164
+  ],
+  "actor.lin.wave": [
+    836,
+    246,
+    254,
+    131
+  ]
+}

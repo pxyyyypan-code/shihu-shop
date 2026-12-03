@@ -1,0 +1,13 @@
+{
+  "name": "shihu-shop",
+  "version": "1.9.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tools/run-tests.mjs",
+    "publish:pages": "node tools/publish-pages.mjs",
+    "verify:scenes": "node tools/verify-scenes.mjs",
+    "verify:workshop": "node tools/verify-workshop.mjs"
+  }
+}

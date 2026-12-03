@@ -1,0 +1,483 @@
+{
+  "source": "D:/Desktop/石斛小铺/人物设计",
+  "matched": [
+    {
+      "id": "actor.xiaohe.stir",
+      "name": "小禾·搅拌",
+      "open": "角色01｜年轻店员“小禾”\\造型1\\2 睁眼.png",
+      "eyeRect": [
+        799,
+        339,
+        212,
+        100
+      ],
+      "frames": {
+        "half": {
+          "source": "角色01｜年轻店员“小禾”\\造型1\\2 半睁眼.png",
+          "sha256": "5498217af7ed8b82b17a949cf746a24248870225a3f1ed0db401dbe046dbc3d8",
+          "src": "./assets/blinks/actor-xiaohe-stir-half.png"
+        },
+        "closed": {
+          "source": "角色01｜年轻店员“小禾”\\造型1\\2 闭眼.png",
+          "sha256": "5c26bbb2d37fad7c42dc79af046221322bef63125c97921a31fbdcb622353657",
+          "src": "./assets/blinks/actor-xiaohe-stir-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.xiaohe.teach",
+      "name": "小禾·教学说明",
+      "open": "角色01｜年轻店员“小禾”\\造型1\\3 睁眼.png",
+      "eyeRect": [
+        795,
+        317,
+        204,
+        111
+      ],
+      "frames": {
+        "half": {
+          "source": "角色01｜年轻店员“小禾”\\造型1\\3 半睁眼.png",
+          "sha256": "75dad5f271dda24ef2cbe07718b3a9517148a64e363baea8911b757c20ddf59e",
+          "src": "./assets/blinks/actor-xiaohe-teach-half.png"
+        },
+        "closed": {
+          "source": "角色01｜年轻店员“小禾”\\造型1\\3 闭眼.png",
+          "sha256": "984ba37eb726db6425438eba460bff4f1acf93899642d101f20b269854c013a2",
+          "src": "./assets/blinks/actor-xiaohe-teach-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.xiaohe.explain",
+      "name": "小禾·介绍",
+      "open": "角色01｜年轻店员“小禾”\\造型1\\4 睁眼.png",
+      "eyeRect": [
+        762,
+        315,
+        249,
+        119
+      ],
+      "frames": {
+        "half": {
+          "source": "角色01｜年轻店员“小禾”\\造型1\\4 半睁眼.png",
+          "sha256": "d428052a23d647bc0fad7c6a6245793d6387dc3f5b043cde868d254541f7f50e",
+          "src": "./assets/blinks/actor-xiaohe-explain-half.png"
+        },
+        "closed": {
+          "source": "角色01｜年轻店员“小禾”\\造型1\\4 闭眼.png",
+          "sha256": "2cd577492dd885914709ef10705da675811282ad5b0dc6f9f34e6286b98d0463",
+          "src": "./assets/blinks/actor-xiaohe-explain-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.xiaohe.return",
+      "name": "小禾·回家",
+      "open": "角色01｜年轻店员“小禾”\\造型2\\1 睁眼.png",
+      "eyeRect": [
+        787,
+        313,
+        231,
+        119
+      ],
+      "frames": {
+        "half": {
+          "source": "角色01｜年轻店员“小禾”\\造型2\\1 半睁眼.png",
+          "sha256": "b09e48748b4c8f29674455415d4ca4f2c0c351303f5282788a50da3e960f09bc",
+          "src": "./assets/blinks/actor-xiaohe-return-half.png"
+        },
+        "closed": {
+          "source": "角色01｜年轻店员“小禾”\\造型2\\1 闭眼.png",
+          "sha256": "4b39c0d9c092bef476ccda1477bcea964d3408851a2ea74db88f570d157f6284",
+          "src": "./assets/blinks/actor-xiaohe-return-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.xiaohe.invitation",
+      "name": "小禾·拿邀请",
+      "open": "角色01｜年轻店员“小禾”\\造型2\\2 睁眼.png",
+      "eyeRect": [
+        784,
+        316,
+        232,
+        120
+      ],
+      "frames": {
+        "half": {
+          "source": "角色01｜年轻店员“小禾”\\造型2\\2 半睁眼.png",
+          "sha256": "851a5c021ff6a7772a0713839a3a387a83bbcf770a6f496a964df2cf55557717",
+          "src": "./assets/blinks/actor-xiaohe-invitation-half.png"
+        },
+        "closed": {
+          "source": "角色01｜年轻店员“小禾”\\造型2\\2 闭眼.png",
+          "sha256": "15e50c21e891a7b944a27ec5c6a13d7b1dd82e2360f2dc970a9441e4fc20175d",
+          "src": "./assets/blinks/actor-xiaohe-invitation-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.xiaohe.greet",
+      "name": "小禾·招呼",
+      "open": "角色01｜年轻店员“小禾”\\造型1\\1 睁眼.png",
+      "eyeRect": [
+        733,
+        311,
+        249,
+        123
+      ],
+      "frames": {
+        "half": {
+          "source": "角色01｜年轻店员“小禾”\\造型1\\1 半睁眼.png",
+          "sha256": "ecff34195e6b30dd8238c9afff72fa1ee3d515a09b17b34843fd550518b940ec",
+          "src": "./assets/blinks/actor-xiaohe-greet-half.png"
+        },
+        "closed": {
+          "source": "角色01｜年轻店员“小禾”\\造型1\\1 闭眼.png",
+          "sha256": "3d19504791fae7c81eeec9e124de77ca7c62c31234a5e9127b4fd8ac724be0f6",
+          "src": "./assets/blinks/actor-xiaohe-greet-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.grandma.greet",
+      "name": "外婆·招呼",
+      "open": "角色02｜外婆\\3 睁眼.png",
+      "eyeRect": [
+        875,
+        351,
+        298,
+        172
+      ],
+      "frames": {
+        "half": {
+          "source": "角色02｜外婆\\3 半睁眼.png",
+          "sha256": "923af715981dcd574c86727a5b7ecc45225db29b4b612fc40f921b0021ee887c",
+          "src": "./assets/blinks/actor-grandma-greet-half.png"
+        },
+        "closed": {
+          "source": "角色02｜外婆\\3 闭眼.png",
+          "sha256": "0e0376d7e60ec59250e611dd7621a5c55a3650eb45308180b1ca7e85c63bdbee",
+          "src": "./assets/blinks/actor-grandma-greet-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.grandma.point",
+      "name": "外婆·指引",
+      "open": "角色02｜外婆\\4 睁眼.png",
+      "eyeRect": [
+        885,
+        309,
+        306,
+        188
+      ],
+      "frames": {
+        "half": {
+          "source": "角色02｜外婆\\4 半睁眼.png",
+          "sha256": "84efac6aab6ae16bbec54b6549933adea4dfb6fa8cdac7c0ff4cff08417ab24e",
+          "src": "./assets/blinks/actor-grandma-point-half.png"
+        },
+        "closed": {
+          "source": "角色02｜外婆\\4 闭眼.png",
+          "sha256": "3e51c7812ea636c29085e8ad60f481e695a648a324d57db4afccf78e98088de8",
+          "src": "./assets/blinks/actor-grandma-point-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.grandma.welcome",
+      "name": "外婆·门外迎接",
+      "open": "角色02｜外婆\\2 睁眼.png",
+      "eyeRect": [
+        873,
+        351,
+        314,
+        172
+      ],
+      "frames": {
+        "half": {
+          "source": "角色02｜外婆\\2 半睁眼.png",
+          "sha256": "fc408f53773d1dd5b04d1aecea44a5fd9a467b59794c6663b13a74429bb86148",
+          "src": "./assets/blinks/actor-grandma-welcome-half.png"
+        },
+        "closed": {
+          "source": "角色02｜外婆\\2 闭眼.png",
+          "sha256": "f048e031b8d74d468e1257cadb471ce6462814db04d6ee2e85bc9e4d0ebd13c2",
+          "src": "./assets/blinks/actor-grandma-welcome-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.lin.inspect",
+      "name": "林姨·查看样品",
+      "open": "角色03｜供货者“林姨”\\3 睁眼.png",
+      "eyeRect": [
+        868,
+        252,
+        212,
+        116
+      ],
+      "frames": {
+        "half": {
+          "source": "角色03｜供货者“林姨”\\3 半睁眼.png",
+          "sha256": "67229b5aa6344789e4ec82643ea85653b06b596eef341af30eb9ef93c3775db5",
+          "src": "./assets/blinks/actor-lin-inspect-half.png"
+        },
+        "closed": {
+          "source": "角色03｜供货者“林姨”\\3 闭眼.png",
+          "sha256": "79c83cff154e79cd341dcb40754fe59f7c52347411be00f8c2606c5c617d062f",
+          "src": "./assets/blinks/actor-lin-inspect-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.lin.stem",
+      "name": "林姨·持鲜茎讲解",
+      "open": "角色03｜供货者“林姨”\\6 睁眼.png",
+      "eyeRect": [
+        880,
+        248,
+        208,
+        124
+      ],
+      "frames": {
+        "half": {
+          "source": "角色03｜供货者“林姨”\\6 半睁眼.png",
+          "sha256": "11df29676c766bcaa06e3cb1f244fb7a3e8aa91a67cf4b4802297b3ae838d341",
+          "src": "./assets/blinks/actor-lin-stem-half.png"
+        },
+        "closed": {
+          "source": "角色03｜供货者“林姨”\\6 闭眼.png",
+          "sha256": "8478271e2ece458433efbbbd1de99ddd8e1573f761d0acd41777e1366ada2be1",
+          "src": "./assets/blinks/actor-lin-stem-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.chen.hold",
+      "name": "陈叔·持加工样品",
+      "open": "角色04｜加工者“陈叔”\\2 睁眼.png",
+      "eyeRect": [
+        816,
+        228,
+        266,
+        151
+      ],
+      "frames": {
+        "half": {
+          "source": "角色04｜加工者“陈叔”\\2 半睁眼.png",
+          "sha256": "2608c6131622c02d6cb351242046e56aa0731af3bcacbbf123a3de969b97c209",
+          "src": "./assets/blinks/actor-chen-hold-half.png"
+        },
+        "closed": {
+          "source": "角色04｜加工者“陈叔”\\2 闭眼.png",
+          "sha256": "7a2119fce2d0c78b3d3137022db873a0a988f5516aee4ce5de6c0617017d2227",
+          "src": "./assets/blinks/actor-chen-hold-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.chen.neutral",
+      "name": "陈叔·到访",
+      "open": "角色04｜加工者“陈叔”\\1 睁眼.png",
+      "eyeRect": [
+        829,
+        219,
+        254,
+        164
+      ],
+      "frames": {
+        "half": {
+          "source": "角色04｜加工者“陈叔”\\1 半睁眼.png",
+          "sha256": "372d40caf25fb637ada0fec4453ea2b545debc17f985517efcd2959ad0714ec6",
+          "src": "./assets/blinks/actor-chen-neutral-half.png"
+        },
+        "closed": {
+          "source": "角色04｜加工者“陈叔”\\1 闭眼.png",
+          "sha256": "06df1e33d2441049c7fd214f7ddcef24e666efca2a83bdb5f73256fe134e3e7c",
+          "src": "./assets/blinks/actor-chen-neutral-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.lan.explain",
+      "name": "阿岚·询问",
+      "open": "角色06｜年轻游客“阿岚”\\2 睁眼.png",
+      "eyeRect": [
+        835,
+        322,
+        248,
+        138
+      ],
+      "frames": {
+        "half": {
+          "source": "角色06｜年轻游客“阿岚”\\2 半睁眼.png",
+          "sha256": "e58a698c5f4a5da0058be8876a553eeee319a690d07caeba7a6e59d4da5c6e71",
+          "src": "./assets/blinks/actor-lan-explain-half.png"
+        },
+        "closed": {
+          "source": "角色06｜年轻游客“阿岚”\\2 闭眼.png",
+          "sha256": "f3e10853565f09bd3539436547f57c3130549be9d754221a5e29e3f5dd089231",
+          "src": "./assets/blinks/actor-lan-explain-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.zhou.neutral",
+      "name": "周伯·日常接待",
+      "open": "角色05｜邻居熟客“周伯”\\1 睁眼.png",
+      "eyeRect": [
+        835,
+        208,
+        265,
+        155
+      ],
+      "frames": {
+        "half": {
+          "source": "角色05｜邻居熟客“周伯”\\1 半睁眼.png",
+          "sha256": "4bc2bdd778809fce70a0ea634650b34cb8ed33cf00fab2b4d805994ad1355368",
+          "src": "./assets/blinks/actor-zhou-neutral-half.png"
+        },
+        "closed": {
+          "source": "角色05｜邻居熟客“周伯”\\1 闭眼.png",
+          "sha256": "92a7aad906973d23bc91885de5903e38e60e7e94346ba489f1709c46092e2588",
+          "src": "./assets/blinks/actor-zhou-neutral-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.zhou.order",
+      "name": "周伯·点单",
+      "open": "角色05｜邻居熟客“周伯”\\2 睁眼.png",
+      "eyeRect": [
+        846,
+        216,
+        261,
+        155
+      ],
+      "frames": {
+        "half": {
+          "source": "角色05｜邻居熟客“周伯”\\2 半睁眼.png",
+          "sha256": "bcb7767e739907fc8ac6a007e892c55794dd662f735d3568123878a27c942e8f",
+          "src": "./assets/blinks/actor-zhou-order-half.png"
+        },
+        "closed": {
+          "source": "角色05｜邻居熟客“周伯”\\2 闭眼.png",
+          "sha256": "36e26fb726d9c8ca242c075be5c9f641c6803964c8f798ead18feb944de0b995",
+          "src": "./assets/blinks/actor-zhou-order-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.grandma.market",
+      "name": "外婆·集市站姿",
+      "open": "角色02｜外婆\\6 睁眼.png",
+      "eyeRect": [
+        882,
+        362,
+        310,
+        172
+      ],
+      "frames": {
+        "half": {
+          "source": "角色02｜外婆\\6 半睁眼.png",
+          "sha256": "30138eac1c1099657ac6a5a3508dc8032fa5158302795f1b0e0b8fcf198bda57",
+          "src": "./assets/blinks/actor-grandma-market-half.png"
+        },
+        "closed": {
+          "source": "角色02｜外婆\\6 闭眼.png",
+          "sha256": "8d3a1186f80893483f466b86405d779cbd3e7c9881ca878fba9a8e3c68c0fa4c",
+          "src": "./assets/blinks/actor-grandma-market-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.lan.drink",
+      "name": "阿岚·持杯交谈",
+      "open": "角色06｜年轻游客“阿岚”\\3 睁眼.png",
+      "eyeRect": [
+        857,
+        311,
+        241,
+        122
+      ],
+      "frames": {
+        "half": {
+          "source": "角色06｜年轻游客“阿岚”\\3 半睁眼.png",
+          "sha256": "b37b6d1219609a10371d103a636c60f29598a4febd70504eecce6e9732fe166d",
+          "src": "./assets/blinks/actor-lan-drink-half.png"
+        },
+        "closed": {
+          "source": "角色06｜年轻游客“阿岚”\\3 闭眼.png",
+          "sha256": "3c77bdd5ab636005778ee744d95fcbf247c75b86bbaf8c0d8770d7e999b427f8",
+          "src": "./assets/blinks/actor-lan-drink-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.chen.approve",
+      "name": "陈叔·认可",
+      "open": "角色04｜加工者“陈叔”\\4 睁眼.png",
+      "eyeRect": [
+        836,
+        210,
+        242,
+        164
+      ],
+      "frames": {
+        "half": {
+          "source": "角色04｜加工者“陈叔”\\4 半睁眼.png",
+          "sha256": "27415f12abee785edc34ce4819abe4a667f440b4fd0f01749b2191c11cd556f2",
+          "src": "./assets/blinks/actor-chen-approve-half.png"
+        },
+        "closed": {
+          "source": "角色04｜加工者“陈叔”\\4 闭眼.png",
+          "sha256": "af10ef6a30c598fe8f18532ff0fd4bdb0103af746e389e6b6b92f47e314d6199",
+          "src": "./assets/blinks/actor-chen-approve-closed.png"
+        }
+      }
+    },
+    {
+      "id": "actor.lin.wave",
+      "name": "林姨·挥手",
+      "open": "角色03｜供货者“林姨”\\2 睁眼.png",
+      "eyeRect": [
+        836,
+        246,
+        254,
+        131
+      ],
+      "frames": {
+        "half": {
+          "source": "角色03｜供货者“林姨”\\2 半睁眼.png",
+          "sha256": "6924862ea2c0bf774e09fa2019847e1351fa2f8d77327e84256c5577db94c268",
+          "src": "./assets/blinks/actor-lin-wave-half.png"
+        },
+        "closed": {
+          "source": "角色03｜供货者“林姨”\\2 闭眼.png",
+          "sha256": "846fccda7aacdbcfebc257c8bb3167ffa018ffc09b33347ec2fefa6a205da763",
+          "src": "./assets/blinks/actor-lin-wave-closed.png"
+        }
+      }
+    }
+  ],
+  "missing": [
+    {
+      "id": "actor.lan.think",
+      "name": "阿岚·思考交谈",
+      "reason": "未找到与原造型相同的睁眼帧；保持静态"
+    }
+  ],
+  "unused": [
+    "角色02｜外婆\\1 睁眼.png",
+    "角色02｜外婆\\5 睁眼.png",
+    "角色02｜外婆\\7 睁眼.png",
+    "角色03｜供货者“林姨”\\1 睁眼.png",
+    "角色03｜供货者“林姨”\\4 睁眼.png",
+    "角色03｜供货者“林姨”\\5 睁眼.png",
+    "角色04｜加工者“陈叔”\\3 睁眼.png",
+    "角色05｜邻居熟客“周伯”\\3 睁眼.png",
+    "角色06｜年轻游客“阿岚”\\1 睁眼.png"
+  ]
+}

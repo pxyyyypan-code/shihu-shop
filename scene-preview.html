@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>石斛小铺 · 分镜素材摆放确认</title><meta name="description" content="依据24张参考分镜核对场景分层、人物姿态与对话框位置。"><link rel="icon" href="data:,"><link rel="stylesheet" href="./scene-preview.css"></head>
+<body>
+<header><h1>石斛小铺 <span>分镜素材摆放确认</span></h1><p>本阶段只核对场景、人物和框体，不推进经营、教学或存档。</p></header>
+<main id="review-shell">
+<nav class="controls" aria-label="分镜预览控制">
+ <button id="prev" type="button">← 上一镜</button>
+ <label>分镜 <select id="shot-select" aria-label="选择分镜"></select></label>
+ <button id="next" type="button">下一镜 →</button>
+ <label>查看方式 <select id="view-mode"><option value="layers">分层搭建</option><option value="reference">参考截图</option><option value="overlay">半透明叠合</option><option value="split">并排对照</option></select></label>
+ <label id="opacity-control" hidden>参考透明度 <input id="overlay-opacity" type="range" min="0" max="100" value="50"><output id="opacity-value">50%</output></label>
+ <button id="reset" type="button">还原此镜头</button>
+</nav>
+<div class="shot-heading"><h2 id="shot-title"></h2><span id="counter"></span></div>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="stages" aria-label="分镜画面"></div>
+<p class="hint">← → 可切换分镜。画面内保持参考中的空白对话框和底板；图标、按钮底图仅作素材展示。</p>
+<details id="inspector"><summary>图层、来源与待确认项</summary><div class="inspection-grid"><section><h3>当前图层（从后到前）</h3><p>可临时隐藏单层，核对前景对人物的遮挡；切镜或还原后恢复。</p><ol id="layer-list"></ol></section><section><h3>脚本关联</h3><p id="script-node"></p><p id="script-note"></p><h3>本次依据</h3><p>位置依据24张参考截图与本地原始素材匹配，非Canva接口导出的图层坐标。源PNG按原字节复制，图集仅用CSS显示参考对应区域。</p><ul id="pending-list"></ul></section></div></details>
+<details class="all-shots"><summary>全部44张分镜</summary><div id="filmstrip" aria-label="全部分镜缩略图"></div></details>
+</main>
+<footer>44镜头与当前游戏共用分层素材和坐标；本核对页切镜不推进游戏或主线存档。</footer>
+<script type="module" src="./src/scene-preview.js"></script>
+</body></html>

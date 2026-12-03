@@ -1,0 +1,20 @@
+.narrator>.advance-hint{right:85px;bottom:54px}
+.art-board[data-story-node="E01"] .bubble-copy{font-size:12.5px;line-height:1.4;overflow:hidden}
+.souvenir-sheet .sheet-actions{bottom:13%}.souvenir-sheet .sheet-body{bottom:23%}
+.window-rain,.rain-glass{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rain-overcast{position:absolute;inset:0;background:#647f8f;opacity:.14}
+.rain-glass i{position:absolute;width:1px;background:#e6edf0;opacity:.45;transform:rotate(12deg);animation:window-rainfall 1s linear infinite}
+@keyframes window-rainfall{from{transform:translate3d(0,-55px,0) rotate(12deg);opacity:0}15%{opacity:.52}85%{opacity:.4}to{transform:translate3d(-24px,165px,0) rotate(12deg);opacity:0}}
+.prop[data-cutting="true"]>.sprite{transform-origin:78% 75%;animation:knife-cut .38s ease-in-out infinite}
+@keyframes knife-cut{0%,100%{transform:translateY(0) rotate(0)}42%{transform:translateY(-5px) rotate(-4deg)}65%{transform:translateY(1px) rotate(1deg)}}
+.prop[data-ready="true"]::after{content:'';position:absolute;inset:-3px;border:1.5px solid #829354aa;border-radius:8px;pointer-events:none}
+.experience-layer{position:absolute;inset:0;z-index:23;pointer-events:none;overflow:hidden}
+.experience-flight,.landing-ring{position:absolute;pointer-events:none;transform-origin:center}
+.experience-flight{padding:0;background:none}.experience-flight>.sprite,.experience-flight>.asset-icon{width:100%;height:100%}
+.landing-ring{border:2px solid #8e9b61;border-radius:10px;background:#fff7d524}
+.reaction-note{position:absolute;right:218px;top:55px;max-width:235px;padding:10px 13px;border:1.5px solid #91734e;border-radius:12px;background:#fff8e8f5;color:#59452e;line-height:1.5;font-size:13px;box-shadow:0 3px 9px #58472f22}
+.reaction-note strong{display:block;font-size:12px;color:#766140}.reaction-note.completed{top:110px;border-color:#7d8e55}
+.drag-ghost{left:0;top:0;box-shadow:0 7px 15px #342b2638}
+.drop-eligible::before{content:'';position:absolute;inset:-4px;border:2px solid #98a96f;border-radius:10px;background:#f6edc52b;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.rain-glass i,.prop[data-cutting="true"]>.sprite{animation:none}.rain-glass i{opacity:.22}}
+.stage[data-effects="off"] .rain-glass i,.stage[data-effects="off"] .prop[data-cutting="true"]>.sprite{animation:none}

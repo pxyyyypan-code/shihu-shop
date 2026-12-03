@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {interactiveState,shortage} from '../src/interactive-engine.js';
+import {dispatch} from '../src/engine.js';
+import {buildPreset} from '../src/debug.js';
+import {RECIPES,DAY_CONFIG,cost} from '../src/data.js';
+import {currentWorld,clone} from '../src/state.js';
+import {render} from '../src/stage-view.js';
+import {gameScenePlan} from '../src/scenes/game-scenes.js';
+import {storyLines} from '../src/story.js';
+import {usefulFeedback} from '../src/feedback.js';
+const ui={title:false,dialog:null,tab:'buy',saveInfo:{status:'empty'}};
+const cmd=(s,c,a={})=>{const r=dispatch(s,c,a);assert.ok(r.ok,`${c}: ${r.message}`);return r.state;};
+const greet=s=>{while(s.intros.length)s=cmd(s,'RT_CUSTOMER_DONE');return s;};
+const tick=(s,n)=>{const end=s.clock.time+n;for(let i=0;i<100&&s.clock.time<end&&s.stage==='BUSINESS';i++){s=greet(s);s=cmd(s,'RT_TICK',{seconds:end-s.clock.time});}return greet(s);};
+function business(day=1){let s=interactiveState(buildPreset('day'+day));s=cmd(s,'RT_SUGGEST');if(cost(s.cart))s=cmd(s,'RT_BUY');s=cmd(s,'RT_OPEN');if(s.stage==='STORY')s=cmd(s,'RT_SKIP_STORY');return greet(s);}
+function food(s,recipe){s=greet(s);if(!s.world.counter.base){s=cmd(s,'WS_FETCH',{material:'stem',target:'wash'});s=cmd(s,'WS_START',{machine:'wash'});s=tick(s,2);s=cmd(s,'WS_PUT',{item:'processed',target:'pulp'});s=cmd(s,'WS_START',{machine:'pulp'});s=tick(s,s.durations.pulp);}
+ const target=['plain','sweet'].includes(recipe)?'glass':recipe==='cake'?'bowl':'pot';
+ for(const material of Object.keys(RECIPES[recipe].ingredients))s=cmd(s,'WS_FETCH',{material,target});
+ if(recipe==='cake')s=cmd(s,'WS_PUT',{item:'bowl',target:'steamer'});
+ if(['cake','soup'].includes(recipe)){s=tick(s,recipe==='cake'?s.durations.cake:s.durations.soup);s=cmd(s,'WS_COLLECT',{machine:recipe==='cake'?'steamer':'heater'});}return s;}
+const deliver=(s,id)=>cmd(s,'WS_DELIVER',{orderId:id,foodId:s.world.machines.A.food?.id||s.world.tray[0].id});
+test('第一单提前交付时下一单立即补位，时间不跳到原定到客时刻',()=>{let s=food(business(),'plain');const t=s.clock.time;s=deliver(s,s.active[0]);assert.equal(s.clock.time,t);assert.equal(s.clock.elapsed,8);assert.equal(s.arrivalIndex,2);assert.equal(s.orders[1].arrival,22);assert.deepEqual(s.active,[s.orders[1].id]);assert.deepEqual(s.intros,s.active);});
+for(const day of [1,2,3])test(`第${day}天全部交付后立即结账且只结一次`,()=>{let s=business(day);for(let i=0;i<20&&s.stage==='BUSINESS';i++){s=greet(s);const o=s.orders.find(o=>o.id===s.active[0]);assert.ok(o);s=food(s,o.recipe);s=deliver(s,o.id);}assert.equal(s.stage,'STORY');assert.equal(s.settlements[day].completed,day===3?9:6);assert.ok(s.clock.elapsed<DAY_CONFIG[day].duration);const saved=clone(s.settlements);s=cmd(s,'RT_TICK',{seconds:500});assert.deepEqual(s.settlements,saved);});
+test('最后一单超时同样提前收摊；空接待位暂停时不补位',()=>{let s=business();s.orders.forEach(o=>o.status='timeout');const o=s.orders.at(-1);o.status='active';o.deadline=s.clock.time+1;s.active=[o.id];s.queue=[];s.arrivalIndex=s.orders.length;s.greeted=s.orders.map(o=>o.id);s.intros=[];s=tick(s,1);assert.equal(s.stage,'STORY');assert.equal(s.settlements[1].completed,0);assert.equal(s.clock.elapsed,1);
+ s=business();s.orders[0].status='timeout';s.active=[];s.paused=true;const n=s.arrivalIndex;s=cmd(s,'RT_TICK',{seconds:50});assert.equal(s.arrivalIndex,n);s=cmd(s,'RT_PAUSE',{value:false});assert.equal(s.arrivalIndex,n+1);});
+test('制浆基底在工作台聚合，旧存档迁移幂等且建议采购不重复计数',()=>{let s=business();s.world.base=3;s.world.counter.base=2;const before=shortage(s);s=interactiveState(s);assert.equal(s.world.counter.base,5);assert.equal(s.world.base,0);assert.deepEqual(shortage(s),before);assert.deepEqual(interactiveState(s),s);s=cmd(s,'WS_PUT',{item:'base',target:'glass'});assert.equal(s.world.counter.base,4);assert.equal(dispatch(s,'WS_TAKE',{material:'base'}).ok,false);s=cmd(s,'RT_CLOSE');assert.equal(s.settlements[1].loss.base,4);});
+test('连续取料在暂停中每次只扣一份，失败事务原样回滚',()=>{let s=business();s=cmd(s,'RT_PAUSE',{value:true});const n=s.world.inventory.stem,t=s.clock.time;for(let i=0;i<n;i++)s=cmd(s,'WS_TAKE',{material:'stem'});assert.equal(s.world.counter.stem,n);assert.equal(s.world.inventory.stem,0);assert.equal(s.clock.time,t);assert.equal(s.paused,true);const r=dispatch(s,'WS_TAKE',{material:'stem'});assert.equal(r.ok,false);assert.deepEqual(r.state,s);});
+test('卡片拖放允许调整，非法目标回滚，答案错误保留卡片',()=>{let s=interactiveState(buildPreset('card-origin'));s=cmd(s,'CARD_DROP',{index:0,slot:2});s=cmd(s,'CARD_DROP',{index:0,slot:0});assert.deepEqual(Array.from(s.cardWork.slots,x=>x??null),[0,null,null]);let r=dispatch(s,'CARD_DROP',{index:1,slot:99});assert.equal(r.ok,false);assert.deepEqual(r.state,s);assert.equal(dispatch(s,'CARD_CHECK').ok,false);for(const i of [1,2])s=cmd(s,'CARD_DROP',{index:i,slot:i});s=cmd(s,'CARD_CHECK');assert.equal(s.stage,'STORY');});
+test('六槽拖放匹配、撤回与确认不再需要店招选择，不消耗营业资源',()=>{let s=interactiveState(buildPreset('stall'));const money=s.cash,world=clone(s.world);let r=dispatch(s,'STALL_DROP',{item:0,slot:1});assert.equal(r.ok,false);assert.deepEqual(r.state,s);for(let i=0;i<6;i++)s=cmd(s,'STALL_DROP',{item:i,slot:i});s=cmd(s,'STALL_REMOVE',{slot:4});assert.equal(dispatch(s,'STALL_CONFIRM').ok,false);s=cmd(s,'STALL_DROP',{item:4,slot:4});assert.equal(s.stall.sign,null);s=cmd(s,'STALL_CONFIRM');assert.equal(s.node,'E00');assert.equal(s.cash,money);assert.deepEqual(s.world,world);});
+test('新增对白与样品按新分镜显示；阿岚持杯不依赖订单成功',()=>{for(const [target,shot] of [['chen',46],['lan',49],['market',52]]){const s=interactiveState(buildPreset(target));const p=gameScenePlan(s);assert.equal(p.shot,shot);}const s=interactiveState(buildPreset('lan', 'debug',false));assert.ok(gameScenePlan(s).layers.some(l=>l.assetId==='actor.lan.drink'));for(const recipe of ['plain','cake']){const s=business();s.orders[0].recipe=recipe;const html=render({...s,intros:[s.orders[0].id]},ui);assert.match(html,/actor-zhou-/);assert.doesNotMatch(html,/人物站位待补/);}const samples=render(interactiveState(buildPreset('samples')),ui);assert.match(samples,/prop-freshSample/);assert.match(samples,/prop-fengdouSample/);assert.doesNotMatch(samples,/样品说明素材占位/);});
+test('第四天开场与真实小集，空装饰条和玩家内部提示不再显示',()=>{const s=interactiveState(buildPreset('market'));assert.match(storyLines(s)[0].text,/第四天上午/);const html=render(s,ui);assert.match(html,/ui-narrator/);assert.doesNotMatch(html,/对话框占位|店招A|店招B/);assert.equal(usefulFeedback('教学世界已销毁，正式现金和库存不变。'),'');assert.equal(usefulFeedback('这份原料库存不足'),'这份原料库存不足');});

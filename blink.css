@@ -1,0 +1,5 @@
+/* Two small feathered eye windows. No layout measurements or whole-sprite swap. */
+.blink-window{position:absolute;display:block;overflow:hidden;pointer-events:none;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
+.blink-feather{position:absolute;inset:0;display:block;overflow:hidden;mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent)}
+.blink-frame{pointer-events:none;transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.blink-window{visibility:hidden}}
