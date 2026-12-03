@@ -1,0 +1,8 @@
+.audio-settings{border:1px solid #aa946b;border-radius:10px;padding:10px 14px;margin:12px 0;color:#443723;background:#fffaf0b8}
+.audio-settings legend{font-weight:700;padding:0 6px}
+.audio-settings .audio-row{display:grid;grid-template-columns:64px minmax(80px,1fr) 40px;align-items:center;gap:10px;margin:8px 0}
+.audio-settings input[type=range]{width:100%;accent-color:#657846;cursor:pointer;min-height:26px}
+.audio-settings output{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.audio-settings button{margin:4px 5px 4px 0}
+.audio-settings input:focus-visible{outline:2px solid #4b6037;outline-offset:3px}
+.audio-settings .audio-status{font-size:12px;line-height:1.4;margin:4px 0}
